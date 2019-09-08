@@ -10,4 +10,5 @@ firs make a project
 
 then get modules
 `npm install socketcan --save`
+`npm install @canboat/canboat.js --save`
 
