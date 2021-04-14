@@ -1,3 +1,5 @@
+### Set up Canbus
+
 Wire the NMEA 2000 network to the board. CAN-hi = White, CAN-lo = blue, ground = black, don't wire in the 12v network power.
 
 Instructions here:
