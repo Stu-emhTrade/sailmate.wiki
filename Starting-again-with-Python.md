@@ -22,19 +22,14 @@
 ### Gonna need a CAN reader:
 
 [https://python-can.readthedocs.io/en/master/](https://python-can.readthedocs.io/en/master/)
- -- parking here to get that reader working before worrying about the rest --
 
-Set up the python app to run on startup
 
-The workflow for the app will be:
+Have built a simple app `main.py` to read the messages and write to a logfile.
 
-On R Pi startup:
-Create a file (based on date and incrementer, or just an incrementer)
+### Set up the python app to run on startup
 
-Set up a can listener on the pi.
+TODO
 
-For each message that comes down the pipe, write an output message:
-Something along the lines of timestamp(S),timestamp(usec),pgn,data.
 
 
 
