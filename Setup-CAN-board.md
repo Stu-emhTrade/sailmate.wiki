@@ -22,8 +22,56 @@ Once the drivers are installed, edit the startup script to include setting up th
 
 Add `sudo /sbin/ip link set can0 up type can bitrate 250000` to the bottom.
 
+### Set up the RTC
+
+Install	the i2c-tools by:
+`sudo apt-get install i2c-tools`
+Then check the RTC:
+`sudo i2cdetect -y 1`
+You should see 68 or UU	on address 0x68:
+
+Add the overlays with
+`sudo nano /boot/config.txt`
+
+Add these lines	to the end of file:
+```
+dtparam=i2c_arm=on
+dtoverlay=i2c-rtc,pcf8523
+```
+Reboot	Pi:
+`sudo reboot`
+
+Now you	need to	disable	the "fake hwclock" which interferes with the 'real' hwclock
+```
+sudo apt-get -y remove fake-hwclock
+sudo update-rc.d -f fake-hwclock remove
+sudo systemctl disable fake-hwclock
+```
+
+Start the original hw clock script by:
+`sudo nano /lib/udev/hwclock-set`
+
+and comment out	these three lines:
+```
+#if [ -e /run/systemd/system ] ; then
+# exit 0
+#fi
+```
+and these two lines:
+```
+#/sbin/hwclock --rtc=$dev --systz --badyear
+#/sbin/hwclock --rtc=$dev --systz
+```
+
+reboot
+`sudo reboot`
 
 
+check the RTC has set itself from the network (need a network connected).
+`sudo timedatectl status`
+
+set the system timezone to NZ
+`sudo timedatectl set-timezone Pacific/Auckland`
 
 
 
