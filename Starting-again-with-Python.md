@@ -32,5 +32,9 @@ made a shell script called run-on-startup.sh to run main.py on startup
 
 need to make this executable `chmod 755 run-on-startup.sh`
 
+and add it to the bottom of boot process:
+`sudo nano /etc/rc.local`
+add `sudo bash ~/github/sailmate/scripts/run-on-startup.sh` to the end
+
 
 
