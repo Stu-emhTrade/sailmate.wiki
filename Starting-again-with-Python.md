@@ -28,8 +28,9 @@ Have built a simple app `main.py` to read the messages and write to a logfile.
 
 ### Set up the python app to run on startup
 
-TODO
+made a shell script called run-on-startup.sh to run main.py on startup
 
+need to make this executable `chmod 755 run-on-startup.sh`
 
 
 
