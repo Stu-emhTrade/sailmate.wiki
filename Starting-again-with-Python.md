@@ -34,7 +34,7 @@ need to make this executable `chmod 755 run-on-startup.sh`
 
 and add it to the bottom of boot process:
 `sudo nano /etc/rc.local`
-add `sudo bash ~/github/sailmate/scripts/run-on-startup.sh` to the end
+add `bash home/pi/github/sailmate/scripts/run-on-startup.sh` to the end
 
 
 
